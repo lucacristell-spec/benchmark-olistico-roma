@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Analisi Siti Web · Centri Olistici & Massaggi — Benchmark per il progetto di Roma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F5F1E9;
+    --cream-2:#FBF8F2;
+    --ink:#27332B;
+    --green:#3B5E48;
+    --green-2:#4A6B54;
+    --sage:#DCE3D5;
+    --sage-line:#C9D3BF;
+    --terra:#B0764A;
+    --terra-soft:#C99A6E;
+    --muted:#6B7569;
+    --white:#ffffff;
+    --good:#4A6B54;
+    --warn:#C9883B;
+    --bad:#B85C4A;
+    --shadow:0 14px 40px rgba(39,51,43,.10);
+    --shadow-sm:0 4px 16px rgba(39,51,43,.08);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    color:var(--ink);background:var(--cream);
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces','Georgia',serif;font-weight:500;line-height:1.12;letter-spacing:-.01em}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);font-weight:600}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(245,241,233,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--sage-line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-size:1.12rem}
+  .brand .dot{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--terra-soft),var(--green));display:inline-block}
+  .nav-links{display:flex;gap:6px;flex-wrap:wrap}
+  .nav-links a{font-size:.8rem;color:var(--muted);text-decoration:none;padding:7px 11px;border-radius:999px;font-weight:500;transition:.2s;white-space:nowrap}
+  .nav-links a:hover{background:var(--sage);color:var(--green)}
+  .nav-toggle{display:none}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  /* HERO */
+  .hero{position:relative;padding:88px 0 64px;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:0;background:
+     radial-gradient(900px 420px at 88% -8%,rgba(176,118,74,.18),transparent 60%),
+     radial-gradient(800px 500px at 6% 12%,rgba(59,94,72,.16),transparent 60%);z-index:0}
+  .hero .wrap{position:relative;z-index:1}
+  .hero h1{font-size:clamp(2.3rem,5.2vw,4rem);max-width:16ch;margin:18px 0 0}
+  .hero p.lead{font-size:1.12rem;max-width:60ch;margin-top:20px;color:#3c4940}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .pill{background:var(--white);border:1px solid var(--sage-line);border-radius:999px;padding:8px 15px;font-size:.82rem;font-weight:500;box-shadow:var(--shadow-sm)}
+  .pill b{color:var(--green)}
+
+  .statline{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:42px}
+  .stat{background:var(--white);border:1px solid var(--sage-line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm)}
+  .stat .n{font-family:'Fraunces',serif;font-size:2rem;color:var(--green);line-height:1}
+  .stat .l{font-size:.82rem;color:var(--muted);margin-top:6px}
+  @media(max-width:720px){.statline{grid-template-columns:repeat(2,1fr)}}
+
+  section{padding:64px 0}
+  section.alt{background:linear-gradient(180deg,var(--cream-2),var(--cream))}
+  .sec-head{max-width:72ch;margin-bottom:34px}
+  .sec-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin:10px 0 12px}
+  .sec-head p{color:#41504644;color:#475247}
+  .sec-head p{color:#46544a}
+
+  /* METRICS */
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .metric{background:var(--white);border:1px solid var(--sage-line);border-radius:14px;padding:16px 16px 14px}
+  .metric .ic{font-size:1.2rem}
+  .metric h4{font-family:'Inter';font-size:.92rem;font-weight:700;margin:8px 0 4px}
+  .metric p{font-size:.8rem;color:var(--muted);line-height:1.45}
+  @media(max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.metrics{grid-template-columns:1fr}}
+
+  /* TAB control */
+  .tabs{display:inline-flex;background:var(--sage);border-radius:999px;padding:5px;gap:4px;margin-bottom:26px}
+  .tab-btn{border:none;background:transparent;font-family:'Inter';font-weight:600;font-size:.85rem;color:var(--green);padding:9px 18px;border-radius:999px;cursor:pointer;transition:.2s}
+  .tab-btn.active{background:var(--white);box-shadow:var(--shadow-sm)}
+
+  /* CARD GRID */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--white);border:1px solid var(--sage-line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .shot{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--sage);cursor:zoom-in}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s}
+  .card:hover .shot img{transform:scale(1.04)}
+  .rank-badge{position:absolute;top:12px;left:12px;background:rgba(39,51,43,.86);color:#fff;font-family:'Fraunces',serif;font-size:.95rem;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+  .score-chip{position:absolute;top:12px;right:12px;background:var(--white);border-radius:12px;padding:6px 10px;font-weight:700;font-size:.95rem;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:6px}
+  .score-chip .d{width:9px;height:9px;border-radius:50%}
+  .card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .card-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .card-title h3{font-size:1.3rem}
+  .card-title .loc{font-size:.76rem;color:var(--muted);white-space:nowrap}
+  .tagrow{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:.7rem;background:var(--sage);color:var(--green);padding:4px 9px;border-radius:999px;font-weight:600}
+  .tag.tech{background:#EEE7DC;color:var(--terra)}
+  ul.pts{list-style:none;display:flex;flex-direction:column;gap:6px}
+  ul.pts li{font-size:.86rem;padding-left:22px;position:relative;color:#3b463d}
+  ul.pts li:before{position:absolute;left:0;top:0}
+  ul.pts.good li:before{content:"✓";color:var(--good);font-weight:700}
+  ul.pts.bad li:before{content:"✕";color:var(--bad);font-weight:700}
+  .bars{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+  .bar-row{display:grid;grid-template-columns:96px 1fr 32px;align-items:center;gap:10px;font-size:.74rem}
+  .bar-row .lab{color:var(--muted)}
+  .track{height:7px;background:var(--sage);border-radius:99px;overflow:hidden}
+  .fill{height:100%;width:0;border-radius:99px;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+  .bar-row .v{text-align:right;font-weight:600;color:var(--ink)}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--sage-line);padding-top:12px;margin-top:auto}
+  .traffic{font-size:.78rem;color:var(--muted)}
+  .traffic b{color:var(--green)}
+  .visit{font-size:.78rem;font-weight:600;color:var(--terra);text-decoration:none}
+  .visit:hover{text-decoration:underline}
+
+  /* synthesis */
+  .principles{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:820px){.principles{grid-template-columns:1fr}}
+  .principle{background:var(--white);border:1px solid var(--sage-line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
+  .principle .num{font-family:'Fraunces',serif;color:var(--terra);font-size:1.5rem}
+  .principle h3{font-size:1.18rem;margin:6px 0 8px}
+  .principle p{font-size:.9rem;color:#46544a}
+  .vs{display:flex;gap:10px;margin-top:12px;font-size:.78rem}
+  .vs .col{flex:1;border-radius:10px;padding:9px 11px}
+  .vs .win{background:#EAF0E5}
+  .vs .lose{background:#F4E7E2}
+  .vs .h{font-weight:700;display:block;margin-bottom:2px}
+  .vs .win .h{color:var(--good)} .vs .lose .h{color:var(--bad)}
+
+  /* table */
+  .tablewrap{overflow-x:auto;border:1px solid var(--sage-line);border-radius:var(--radius);background:var(--white);box-shadow:var(--shadow-sm)}
+  table{border-collapse:collapse;width:100%;min-width:720px;font-size:.84rem}
+  th,td{padding:12px 14px;text-align:center;border-bottom:1px solid #EAEFE3}
+  th{background:var(--green);color:#fff;font-weight:600;font-size:.76rem;letter-spacing:.02em;position:sticky;top:0}
+  td:first-child,th:first-child{text-align:left}
+  tbody tr:hover{background:#FAFBF7}
+  .mini{font-weight:700;border-radius:8px;padding:3px 8px;display:inline-block;min-width:34px}
+
+  /* traffic tiers */
+  .tiers{display:flex;flex-direction:column;gap:14px}
+  .tier{background:var(--white);border:1px solid var(--sage-line);border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center}
+  @media(max-width:680px){.tier{grid-template-columns:1fr}}
+  .tier .who{font-weight:600}
+  .tier .who small{display:block;color:var(--muted);font-weight:400;font-size:.76rem;margin-top:3px}
+  .tbar{height:26px;background:var(--sage);border-radius:8px;position:relative;overflow:hidden}
+  .tbar .tf{height:100%;width:0;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-size:.76rem;font-weight:600;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+
+  /* reco */
+  .blueprint{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:900px){.blueprint{grid-template-columns:1fr}}
+  .bp{background:var(--white);border:1px solid var(--sage-line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm)}
+  .bp h3{font-size:1.1rem;margin:4px 0 10px;display:flex;align-items:center;gap:8px}
+  .bp ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .bp li{font-size:.86rem;padding-left:20px;position:relative;color:#41504644;color:#445145}
+  .bp li:before{content:"→";position:absolute;left:0;color:var(--terra)}
+  .palette{display:flex;gap:8px;margin-top:12px}
+  .sw{flex:1;height:46px;border-radius:8px;border:1px solid rgba(0,0,0,.06);position:relative}
+  .sw span{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:.6rem;color:rgba(255,255,255,.92);font-weight:600}
+
+  .callout{background:var(--green);color:#EAF0E5;border-radius:var(--radius);padding:30px 28px;margin-top:8px}
+  .callout h3{color:#fff;font-size:1.45rem;margin-bottom:10px}
+  .callout p{font-size:.98rem;max-width:70ch}
+  .callout strong{color:#fff}
+
+  footer{background:var(--ink);color:#B9C4B6;padding:40px 0;font-size:.82rem}
+  footer a{color:var(--terra-soft)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(20,26,21,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:30px;cursor:zoom-out}
+  .lb.on{display:flex}
+  .lb img{max-width:95%;max-height:92%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .lb .cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-size:.85rem}
+
+  .note{font-size:.78rem;color:var(--muted);margin-top:14px;font-style:italic}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand"><span class="dot"></span> Benchmark Olistico</div>
+    <nav class="nav-links">
+      <a href="#metodo">Metodo</a>
+      <a href="#migliori">Top 5 Mondo</a>
+      <a href="#peggiori">Peggiori 5</a>
+      <a href="#lezioni">Cosa funziona</a>
+      <a href="#roma">Competitor Roma</a>
+      <a href="#italia">Competitor Italia</a>
+      <a href="#traffico">Traffico</a>
+      <a href="#strategia">Strategia</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Ricerca & Analisi Competitiva · Maggio 2026</span>
+    <h1>Cosa rende grande il sito di un centro massaggi&nbsp;olistico</h1>
+    <p class="lead">Analisi comparativa di <b>20 siti web</b> del settore wellness &amp; massaggi — i 5 migliori al mondo, 5 esempi da evitare, e 10 competitor diretti tra Roma e Italia — per definire la direzione del nuovo sito del tuo cliente a Roma.</p>
+    <div class="meta">
+      <span class="pill">📊 <b>7 metriche</b> di valutazione</span>
+      <span class="pill">🌍 <b>5</b> benchmark internazionali</span>
+      <span class="pill">📍 <b>5</b> competitor a Roma</span>
+      <span class="pill">🇮🇹 <b>5</b> competitor in Italia</span>
+      <span class="pill">🔎 Dati raccolti con <b>Firecrawl</b></span>
+    </div>
+    <div class="statline">
+      <div class="stat"><div class="n">89<span style="font-size:1rem">/100</span></div><div class="l">Miglior punteggio: QC Terme &amp; PRESS Massage</div></div>
+      <div class="stat"><div class="n">~165K</div><div class="l">Visite/mese del leader di traffico (QC Terme)</div></div>
+      <div class="stat"><div class="n">74<span style="font-size:1rem">/100</span></div><div class="l">Miglior competitor a Roma (Spazio Dharma)</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">Competitor locali con traffico web rilevante</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- METODO -->
+<section id="metodo" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Metodologia</span>
+      <h2>Come abbiamo valutato i siti</h2>
+      <p>Ogni sito è stato esaminato (homepage, identità visiva, percorso di prenotazione e dati tecnici reali estratti dal codice) e valutato su 7 metriche, da 0 a 100. Il punteggio complessivo è la media delle sette voci. Sono valutazioni esperte e qualitative, pensate per guidare scelte di design — non un audit di laboratorio.</p>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="ic">🎨</div><h4>Design &amp; Identità</h4><p>Estetica, coerenza del brand, qualità delle immagini, tipografia, prima impressione.</p></div>
+      <div class="metric"><div class="ic">🧭</div><h4>UX &amp; Navigazione</h4><p>Chiarezza dei percorsi, gerarchia, assenza di ostacoli (pop-up, menù confusi).</p></div>
+      <div class="metric"><div class="ic">📱</div><h4>Mobile</h4><p>Resa e usabilità su smartphone, da dove arriva la maggioranza del traffico.</p></div>
+      <div class="metric"><div class="ic">📅</div><h4>Prenotazione</h4><p>Possibilità di prenotare/acquistare online in modo immediato e senza attriti.</p></div>
+      <div class="metric"><div class="ic">📝</div><h4>Contenuti &amp; SEO</h4><p>Profondità dei contenuti, descrizione dei servizi, ottimizzazione per Google.</p></div>
+      <div class="metric"><div class="ic">⭐</div><h4>Fiducia</h4><p>Recensioni, testimonianze, rassegna stampa, certificazioni, riprova sociale.</p></div>
+      <div class="metric"><div class="ic">⚡</div><h4>Performance</h4><p>Velocità di caricamento e tecnologia usata (CMS, framework, hosting).</p></div>
+      <div class="metric"><div class="ic">📈</div><h4>Traffico (stima)</h4><p>Stima delle visite mensili tramite proxy pubblici. Indicativo, non un dato certificato.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MIGLIORI / PEGGIORI -->
+<section id="migliori">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Benchmark internazionali</span>
+      <h2>I 5 migliori &amp; i 5 più deboli al mondo</h2>
+      <p>Da una parte i riferimenti d'eccellenza nel mondo massaggi &amp; wellness; dall'altra cinque esempi reali di siti che commettono gli errori più comuni delle piccole attività. Usa i tasti per passare dall'uno all'altro.</p>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="best">🏆 I 5 migliori</button>
+      <button class="tab-btn" data-tab="weak">⚠️ I 5 più deboli</button>
+    </div>
+    <div id="grid-best" class="grid"></div>
+    <div id="grid-weak" class="grid" style="display:none"></div>
+    <p class="note" id="best-note">Punteggi su 100. Clicca su uno screenshot per ingrandirlo.</p>
+  </div>
+</section>
+
+<!-- SCORECARD -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Scorecard</span>
+      <h2>Migliori vs. peggiori, metrica per metrica</h2>
+      <p>Il divario non è casuale: i migliori vincono ovunque, ma il distacco più netto è su <b>prenotazione online</b>, <b>fiducia</b> e <b>design</b> — esattamente le leve su cui un piccolo centro può competere subito.</p>
+    </div>
+    <div class="tablewrap">
+      <table id="scoretable">
+        <thead><tr>
+          <th>Sito</th><th>Design</th><th>UX</th><th>Mobile</th><th>Prenot.</th><th>Contenuti</th><th>Fiducia</th><th>Perf.</th><th>Totale</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- LEZIONI -->
+<section id="lezioni">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">La sintesi</span>
+      <h2>7 cose che rendono i migliori "i migliori"</h2>
+      <p>Gli elementi ricorrenti nei siti top — e cosa fanno invece i siti deboli.</p>
+    </div>
+    <div class="principles">
+      <div class="principle"><div class="num">01</div><h3>Una foto immersiva + una promessa sola</h3><p>Hero a tutto schermo con un'immagine emozionale e un'unica frase memorabile (“All good massage is rooted in anatomy”, “Relax your body, recharge your soul”).</p><div class="vs"><div class="col win"><span class="h">I migliori</span>Immagine HD + headline unica</div><div class="col lose"><span class="h">I deboli</span>Logo centrato + muro di testo</div></div></div>
+      <div class="principle"><div class="num">02</div><h3>Un solo pulsante “Prenota”, sempre visibile</h3><p>La call-to-action di prenotazione è fissa, colorata, ripetuta. Prenotare richiede 2–3 tap (Boulevard, app, calendario integrato).</p><div class="vs"><div class="col win"><span class="h">I migliori</span>“Book now” fisso + booking integrato</div><div class="col lose"><span class="h">I deboli</span>Solo un numero di telefono</div></div></div>
+      <div class="principle"><div class="num">03</div><h3>Identità di marca riconoscibile</h3><p>Palette coerente, tipografia curata (serif eleganti + sans puliti), nomi di servizio “brandizzati” (The NOW, The Healer, The Stretch).</p><div class="vs"><div class="col win"><span class="h">I migliori</span>Sistema visivo coerente</div><div class="col lose"><span class="h">I deboli</span>Template di default non personalizzato</div></div></div>
+      <div class="principle"><div class="num">04</div><h3>Riprova sociale in evidenza</h3><p>Loghi della stampa (Vogue, WSJ), numeri (“1 milione di massaggi”, “60.000 clienti”), recensioni e testimonianze sopra la piega.</p><div class="vs"><div class="col win"><span class="h">I migliori</span>Press, numeri, recensioni</div><div class="col lose"><span class="h">I deboli</span>Nessuna prova, nessun numero</div></div></div>
+      <div class="principle"><div class="num">05</div><h3>Servizi chiari con durata e prezzo</h3><p>Ogni trattamento ha descrizione, durata e prezzo trasparenti; spesso abbonamenti e gift card per fidelizzare e aumentare lo scontrino.</p><div class="vs"><div class="col win"><span class="h">I migliori</span>Listino + membership + gift card</div><div class="col lose"><span class="h">I deboli</span>Elenco confuso senza prezzi</div></div></div>
+      <div class="principle"><div class="num">06</div><h3>Mobile-first &amp; veloce</h3><p>Tecnologie moderne (Next.js, headless CMS) o CMS ben configurati; caricamento rapido e perfetta resa su smartphone.</p><div class="vs"><div class="col win"><span class="h">I migliori</span>Veloce, mobile impeccabile</div><div class="col lose"><span class="h">I deboli</span>Google Sites/Wix gratuito, lento</div></div></div>
+      <div class="principle"><div class="num">07</div><h3>Dominio proprio &amp; SEO curata</h3><p>Dominio professionale, meta-tag, contenuti per posizionarsi su Google. I deboli usano sotto-domini gratuiti, invisibili nelle ricerche.</p><div class="vs"><div class="col win"><span class="h">I migliori</span>Dominio + SEO + blog</div><div class="col lose"><span class="h">I deboli</span>sumupstore.com / sites.google.com</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROMA -->
+<section id="roma" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Concorrenza diretta · Roma</span>
+      <h2>I migliori centri massaggi &amp; olistici di Roma</h2>
+      <p>Cinque competitor reali con un proprio sito. La buona notizia per il cliente: il livello medio è modesto e <b>nessuno domina la ricerca online</b>. Spazio Dharma è il più curato; gli altri hanno margini evidenti di miglioramento su prenotazione, velocità e prova sociale.</p>
+    </div>
+    <div id="grid-roma" class="grid"></div>
+    <p class="note">Stime di traffico indicative: i centri locali sono quasi tutti sotto la soglia di rilevazione affidabile (gran parte delle visite arriva da Google Maps e social, non dal sito).</p>
+  </div>
+</section>
+
+<!-- ITALIA -->
+<section id="italia">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Riferimenti nazionali · Italia</span>
+      <h2>5 realtà wellness italiane da cui imparare</h2>
+      <p>Brand italiani con i siti più efficaci del settore: utili come riferimento di design, prenotazione e contenuti (scala diversa dal cliente, ma stessi principi). QC Terme è anche il leader assoluto di traffico.</p>
+    </div>
+    <div id="grid-italia" class="grid"></div>
+  </div>
+</section>
+
+<!-- TRAFFICO -->
+<section id="traffico" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Traffico &amp; visibilità</span>
+      <h2>Quanto traffico fanno davvero?</h2>
+      <p>Stime di visite mensili al sito (proxy pubblici tipo HypeStat + segnali di brand). Il dato preciso richiede strumenti a pagamento come SimilarWeb/Ahrefs, ma l'ordine di grandezza è chiaro — e racconta una storia precisa.</p>
+    </div>
+    <div class="tiers" id="tiers"></div>
+    <div class="callout reveal">
+      <h3>L'opportunità per il tuo cliente</h3>
+      <p>A Roma <strong>nessun centro massaggi/olistico indipendente ha un traffico web significativo</strong>: la concorrenza locale vive di passaparola, Google Maps e Instagram, con siti spesso deboli o assenti. Un sito <strong>ben progettato, veloce, con prenotazione online e SEO locale curata</strong> ("massaggio olistico Roma", "massaggio [quartiere]") può conquistare rapidamente le prime posizioni e diventare <strong>il</strong> riferimento digitale del quartiere. Il campo è aperto.</p>
+    </div>
+    <p class="note">⚠️ Le cifre sono stime a scopo strategico. QC Terme ≈165K visite/mese è l'unico dato ancorato a una fonte (HypeStat); le altre sono ordini di grandezza basati su scala del brand e segnali SEO.</p>
+  </div>
+</section>
+
+<!-- STRATEGIA -->
+<section id="strategia">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Raccomandazioni</span>
+      <h2>Il blueprint per il sito del cliente</h2>
+      <p>Tradotti in azioni concrete, ecco cosa dovrebbe avere il nuovo sito del centro olistico di Roma per battere i competitor locali ed avvicinarsi agli standard dei migliori.</p>
+    </div>
+    <div class="blueprint">
+      <div class="bp">
+        <h3>🎨 Design &amp; Brand</h3>
+        <ul>
+          <li>Hero a tutta pagina con foto reale del centro/massaggio</li>
+          <li>Una frase-promessa forte (in italiano, emozionale)</li>
+          <li>Tipografia: serif elegante per i titoli + sans pulito</li>
+          <li>Palette calda e “olistica” (verde salvia, terracotta, crema)</li>
+        </ul>
+        <div class="palette">
+          <div class="sw" style="background:#3B5E48"><span>#3B5E48</span></div>
+          <div class="sw" style="background:#B0764A"><span>#B0764A</span></div>
+          <div class="sw" style="background:#DCE3D5"><span style="color:#3B5E48">#DCE3D5</span></div>
+          <div class="sw" style="background:#F5F1E9"><span style="color:#7a6f5c">#F5F1E9</span></div>
+        </div>
+      </div>
+      <div class="bp">
+        <h3>⚙️ Funzioni essenziali</h3>
+        <ul>
+          <li><b>Prenotazione online</b> (es. Treatwell, Fresha, Cal.com)</li>
+          <li>Pulsante “Prenota” fisso su ogni pagina + WhatsApp</li>
+          <li>Listino servizi con durata e prezzo trasparenti</li>
+          <li><b>Gift card</b> e pacchetti/abbonamenti</li>
+          <li>Mappa, orari e contatti sempre raggiungibili</li>
+        </ul>
+      </div>
+      <div class="bp">
+        <h3>📈 Visibilità &amp; Fiducia</h3>
+        <ul>
+          <li>Dominio proprio (.it) — mai sotto-domini gratuiti</li>
+          <li>SEO locale: “massaggio olistico Roma” + quartiere</li>
+          <li>Google Business Profile collegato + recensioni in homepage</li>
+          <li>Foto autentiche degli ambienti e dello staff</li>
+          <li>Blog/guide sul benessere per posizionarsi su Google</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout reveal" style="margin-top:24px;background:var(--terra)">
+      <h3>In una frase</h3>
+      <p>Replica la struttura di <strong>PRESS Modern Massage</strong> e <strong>The NOW</strong> (hero emozionale, prenotazione a portata di tap, prova sociale forte), con il calore visivo di <strong>Spazio Dharma</strong>, su un dominio proprio veloce e ottimizzato per la ricerca locale di Roma.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong style="color:#fff;font-family:'Fraunces',serif">Benchmark Olistico</strong><br>
+      Analisi competitiva per il progetto sito del centro massaggi olistico · Roma.<br>
+      Ricerca e screenshot raccolti con Firecrawl · Maggio 2026.
+    </div>
+    <div style="max-width:42ch">
+      <b style="color:#fff">Nota metodologica.</b> Punteggi qualitativi esperti (0–100). Le stime di traffico sono ordini di grandezza da fonti pubbliche e non sostituiscono SimilarWeb/Ahrefs. Gli screenshot ritraggono le homepage al momento della raccolta.
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lightbox"><img id="lb-img" src="" alt=""><div class="cap" id="lb-cap"></div></div>
+
+<script>
+const METRICS = [
+  ["design","Design"],["ux","UX"],["mobile","Mobile"],
+  ["booking","Prenot."],["content","Contenuti"],["trust","Fiducia"],["perf","Perf."]
+];
+function avg(s){return Math.round(METRICS.reduce((a,[k])=>a+s[k],0)/METRICS.length);}
+function color(v){return v>=78?'var(--good)':v>=58?'var(--warn)':'var(--bad)';}
+
+const data = {
+  best:[
+    {name:"PRESS Modern Massage",loc:"New York, USA",url:"https://www.pressmodernmassage.com",img:"assets/best-press.png",
+     tech:"Squarespace + Boulevard",tags:["Massaggi urbani","5 sedi","Membership"],
+     s:{design:95,ux:92,mobile:90,booking:98,content:82,trust:96,perf:86},
+     traffic:"~20–40K/mese (stima)",
+     good:["Headline editoriale + foto calda, sticky “Book Now”","Prenotazione integrata Boulevard in pochi tap","Prova sociale fortissima: Vogue, WSJ, “1M di massaggi”"]},
+    {name:"Blue Lagoon",loc:"Islanda",url:"https://www.bluelagoon.com",img:"assets/best-bluelagoon.png",
+     tech:"Next.js + Contentful (headless)",tags:["Iconico","Booking-led","Immersivo"],
+     s:{design:93,ux:90,mobile:90,booking:95,content:88,trust:90,perf:82},
+     traffic:"Molto alto: 300K+/mese (stima)",
+     good:["Esperienza visiva immersiva, “Our water of wonder”","Navigazione e prenotazione chiarissime","Tecnologia headless modernissima e veloce"]},
+    {name:"The NOW Massage",loc:"Los Angeles, USA",url:"https://www.thenowmassage.com",img:"assets/best-now.png",
+     tech:"HubSpot CMS",tags:["Brand forte","Franchising","Membership"],
+     s:{design:96,ux:90,mobile:90,booking:92,content:82,trust:86,perf:80},
+     traffic:"~15–30K/mese (stima)",
+     good:["Estetica dark elegante, “Relax your body, recharge your soul”","Servizi brandizzati: The NOW, The Healer, The Stretch","Membership e gift card ben spinte"]},
+    {name:"SHA Wellness Clinic",loc:"Spagna / Messico",url:"https://www.shawellnessclinic.com",img:"assets/best-sha.png",
+     tech:"WordPress",tags:["Lusso","Longevità","Autorità"],
+     s:{design:94,ux:88,mobile:86,booking:84,content:90,trust:96,perf:78},
+     traffic:"~100K+/mese (stima)",
+     good:["Posizionamento premium: “The true home of health optimization”","Contenuti scientifici profondi e autorevoli","Riprova sociale d'élite (comitato scientifico, celebrity)"]},
+    {name:"Squeeze",loc:"USA",url:"https://www.squeezemassage.com",img:"assets/best-squeeze.png",
+     tech:"React + app dedicata",tags:["Massaggi","App-first","Playful"],
+     s:{design:92,ux:86,mobile:88,booking:95,content:76,trust:82,perf:88},
+     traffic:"~15–30K/mese (stima)",
+     good:["Brand giocoso e memorabile (turchese, smiley)","Prenotazione/pagamento/mancia tutto in app","Add-on inclusi: messaggio “tutto compreso” chiaro"]}
+  ],
+  weak:[
+    {name:"Elixir Beauty & Nails",loc:"Italia",url:"https://elixirbeautyandnails.wixsite.com/elixir",img:"assets/weak-elixir.png",
+     tech:"Wix (sotto-dominio gratuito)",tags:["Wix gratis","No dominio"],
+     s:{design:46,ux:46,mobile:60,booking:22,content:36,trust:32,perf:52},
+     traffic:"Traffico web non rilevabile",
+     bad:["URL .wixsite.com/elixir: poco professionale e debole per la SEO","Nessuna prenotazione online reale","Testi generici, nessuna riprova sociale"]},
+    {name:"Lumia Massaggio Olistico",loc:"Trastevere, Roma",url:"https://lumiamassaggioolistico.sumupstore.com",img:"assets/weak-lumia.png",
+     tech:"SumUp Store (template e-commerce)",tags:["SumUp","Template"],
+     s:{design:44,ux:48,mobile:60,booking:50,content:38,trust:28,perf:58},
+     traffic:"Traffico web non rilevabile",
+     bad:["Headline bella ma impianto da “negozio” SumUp, non da sito","Navigazione affollata di emoji, gerarchia confusa","Dominio di terze parti, invisibile su Google"]},
+    {name:"Joy Spa",loc:"Parabiago (MI)",url:"https://sites.google.com/view/joyspa/home-page",img:"assets/weak-joyspa.png",
+     tech:"Google Sites (gratuito)",tags:["Google Sites","Foto stock"],
+     s:{design:30,ux:38,mobile:55,booking:12,content:28,trust:25,perf:66},
+     traffic:"Traffico web non rilevabile",
+     bad:["Template Google Sites di default, foto stock generiche","Muro di testo, nessuna struttura né CTA","Solo telefono per prenotare, zero SEO"]},
+    {name:"Studio Olistico Oriente",loc:"Noci (BA)",url:"https://sites.google.com/view/studiolisticoriente",img:"assets/weak-studiolistico.png",
+     tech:"Google Sites (gratuito)",tags:["Google Sites","Massaggi"],
+     s:{design:32,ux:36,mobile:54,booking:12,content:30,trust:22,perf:66},
+     traffic:"Traffico web non rilevabile",
+     bad:["Elenco infinito di trattamenti in testo minuscolo","Nessuna gerarchia, nessun prezzo, nessuna prenotazione","Sotto-dominio gratuito: praticamente invisibile online"]},
+    {name:"Ananda Indigo",loc:"Italia",url:"https://sites.google.com/view/ananda-indigo/home-page",img:"assets/weak-ananda.png",
+     tech:"Google Sites (gratuito)",tags:["Google Sites","Una pagina"],
+     s:{design:28,ux:34,mobile:54,booking:10,content:26,trust:20,perf:66},
+     traffic:"Traffico web non rilevabile",
+     bad:["Pagina spoglia, impaginazione amatoriale","Solo “su appuntamento” via telefono","Nessun elemento di fiducia o brand"]}
+  ],
+  roma:[
+    {name:"Spazio Dharma",loc:"Centro storico, Roma",url:"https://spaziodharma.it",img:"assets/rome-spaziodharma.png",
+     tech:"WordPress + Elementor",tags:["Olistico","Gift card","Il più curato"],
+     s:{design:80,ux:76,mobile:76,booking:70,content:72,trust:76,perf:66},
+     traffic:"Bassa, ~1–3K/mese (stima)",
+     good:["Hero scuro ed emozionale, “santuario di benessere olistico”","CTA “Prenota la tua esperienza” + gift card","Testimonianze clienti presenti"],
+     bad:["Manca prenotazione realmente integrata"]},
+    {name:"Aquatherme Roma",loc:"Termini, Roma",url:"https://aquathermeroma.it",img:"assets/rome-aquatherme.png",
+     tech:"WordPress + Elementor",tags:["Day spa","Idroterapia"],
+     s:{design:74,ux:70,mobile:70,booking:60,content:66,trust:62,perf:64},
+     traffic:"Bassa, ~1–3K/mese (stima)",
+     good:["Storia del luogo (palazzo '800) ben raccontata","Estetica curata, percorso benessere chiaro"],
+     bad:["Prenotazione/contatti migliorabili, poca prova sociale"]},
+    {name:"Studio Olistico Roma",loc:"Roma",url:"https://www.studioolisticoroma.com",img:"assets/rome-studioolistico.png",
+     tech:"WordPress + Divi",tags:["Multi-disciplina","Blog"],
+     s:{design:68,ux:64,mobile:66,booking:52,content:80,trust:72,perf:60},
+     traffic:"Bassa, ~1–3K/mese (stima)",
+     good:["Tanti contenuti e servizi (osteopatia, naturopatia, yoga)","Community social attiva (Facebook 5K+)"],
+     bad:["Design Divi datato, niente prenotazione online fluida"]},
+    {name:"Prince Spa",loc:"Parioli / Via Veneto, Roma",url:"https://www.princespa.com",img:"assets/rome-princespa.png",
+     tech:"CMS + booking Blastness",tags:["Spa & fitness","Booking engine"],
+     s:{design:72,ux:56,mobile:66,booking:76,content:68,trust:64,perf:50},
+     traffic:"Bassa, ~1–3K/mese (stima)",
+     good:["Posizionamento elegante, “tempio del benessere”","Motore di prenotazione presente"],
+     bad:["Pop-up pubblicitario invasivo in apertura","Immagini lente/non caricate: performance debole"]},
+    {name:"Beauty & Wellness",loc:"Roma",url:"https://beautyewellness.it",img:"assets/rome-beautywellness.png",
+     tech:"WordPress + Elementor (datato)",tags:["Olistico","Biocosmesi"],
+     s:{design:56,ux:56,mobile:60,booking:44,content:60,trust:50,perf:58},
+     traffic:"Molto bassa (stima)",
+     good:["Proposta chiara (check-up gratuito, prodotti naturali)"],
+     bad:["Impianto grafico datato (tema 2022)","Nessuna prenotazione, scarsa riprova sociale"]}
+  ],
+  italia:[
+    {name:"QC Terme",loc:"Italia (catena)",url:"https://www.qcterme.com",img:"assets/italy-qcterme.png",
+     tech:"Piattaforma custom",tags:["Catena","Leader traffico","Video hero"],
+     s:{design:92,ux:88,mobile:88,booking:95,content:90,trust:88,perf:80},
+     traffic:"~165K/mese (HypeStat)",
+     good:["Video hero cinematografico, brand “Spa of Wonders”","Prenotazione, regali e voucher in primo piano","Leader assoluto di traffico del settore in Italia"]},
+    {name:"Terme di Saturnia",loc:"Toscana",url:"https://www.termedisaturnia.it",img:"assets/italy-saturnia.png",
+     tech:"WordPress + Elementor",tags:["Resort 5★","Iconico"],
+     s:{design:91,ux:86,mobile:86,booking:88,content:88,trust:88,perf:72},
+     traffic:"~80–120K/mese (stima)",
+     good:["Storytelling forte (“da 3000 anni”) e video","Pacchetti, percorsi e prenotazione ben strutturati","Brand premiato, fiducia altissima"]},
+    {name:"Lefay Resorts & SPA",loc:"Garda / Dolomiti",url:"https://www.lefayresorts.com",img:"assets/italy-lefay.png",
+     tech:"WordPress",tags:["Eco-lusso","Resort"],
+     s:{design:90,ux:85,mobile:85,booking:82,content:86,trust:86,perf:75},
+     traffic:"~40–70K/mese (stima)",
+     good:["Estetica eco-lusso coerente e raffinata","Contenuti curati su benessere e sostenibilità"]},
+    {name:"Aquardens",loc:"Verona",url:"https://www.aquardens.it",img:"assets/italy-aquardens.png",
+     tech:"Next.js",tags:["Parco termale","Biglietti online"],
+     s:{design:80,ux:82,mobile:82,booking:90,content:78,trust:78,perf:82},
+     traffic:"~50–90K/mese (stima)",
+     good:["Acquisto biglietti online immediato e scontato","Tecnologia moderna, mobile ottimo"]},
+    {name:"ADLER Spa Resorts",loc:"Dolomiti / Toscana",url:"https://www.adler-resorts.com",img:"assets/italy-adler.png",
+     tech:"Zeppelin CMS",tags:["Resort lusso","Accessibilità"],
+     s:{design:86,ux:80,mobile:82,booking:80,content:82,trust:85,perf:72},
+     traffic:"~30–60K/mese (stima)",
+     good:["Brand di lusso coerente e ben fotografato","Attenzione all'accessibilità (widget dedicato)"]}
+  ]
+};
+
+function bars(s){
+  return '<div class="bars">'+METRICS.map(([k,l])=>{
+    const v=s[k];
+    return `<div class="bar-row"><span class="lab">${l}</span><div class="track"><div class="fill" data-w="${v}" style="background:${color(v)}"></div></div><span class="v">${v}</span></div>`;
+  }).join('')+'</div>';
+}
+function card(o){
+  const ov=avg(o.s);
+  const good=o.good?`<ul class="pts good">${o.good.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
+  const bad=o.bad?`<ul class="pts bad">${o.bad.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
+  return `<article class="card reveal">
+    <div class="shot" data-img="${o.img}" data-cap="${o.name} — ${o.loc}">
+      <img src="${o.img}" alt="${o.name}" loading="lazy">
+      <span class="score-chip"><span class="d" style="background:${color(ov)}"></span>${ov}</span>
+    </div>
+    <div class="card-body">
+      <div class="card-title"><h3>${o.name}</h3><span class="loc">${o.loc}</span></div>
+      <div class="tagrow"><span class="tag tech">${o.tech}</span>${o.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      ${good}${bad}
+      ${bars(o.s)}
+      <div class="card-foot">
+        <span class="traffic">📈 <b>${o.traffic}</b></span>
+        <a class="visit" href="${o.url}" target="_blank" rel="noopener">Visita ↗</a>
+      </div>
+    </div>
+  </article>`;
+}
+function rankCard(o,i){const c=card(o);return c.replace('<div class="shot"',`<div class="shot"`).replace('<span class="score-chip">',`<span class="rank-badge">${i+1}</span><span class="score-chip">`);}
+
+document.getElementById('grid-best').innerHTML = data.best.map(rankCard).join('');
+document.getElementById('grid-weak').innerHTML = data.weak.map(rankCard).join('');
+document.getElementById('grid-roma').innerHTML = data.roma.map(rankCard).join('');
+document.getElementById('grid-italia').innerHTML = data.italia.map(rankCard).join('');
+
+// scorecard table (best + weak)
+const tb=document.querySelector('#scoretable tbody');
+const rowsData=[...data.best.map(o=>({o,grp:'top'})),...data.weak.map(o=>({o,grp:'low'}))];
+tb.innerHTML=rowsData.map(({o,grp})=>{
+  const cells=METRICS.map(([k])=>{const v=o.s[k];return `<td><span class="mini" style="background:${color(v)}22;color:${color(v)}">${v}</span></td>`;}).join('');
+  const ov=avg(o.s);
+  const dot=grp==='top'?'🏆':'⚠️';
+  return `<tr><td>${dot} ${o.name}</td>${cells}<td><span class="mini" style="background:${color(ov)};color:#fff">${ov}</span></td></tr>`;
+}).join('');
+
+// tiers
+const tiers=[
+  {who:"Blue Lagoon",sub:"Attrazione turistica globale",v:100,label:"300K+/mese"},
+  {who:"QC Terme",sub:"Catena spa · leader Italia",v:55,label:"~165K/mese"},
+  {who:"SHA / Terme di Saturnia",sub:"Lusso internazionale & nazionale",v:38,label:"~100K/mese"},
+  {who:"Aquardens / Lefay / Adler",sub:"Resort & parchi termali IT",v:22,label:"30–90K/mese"},
+  {who:"PRESS / The NOW / Squeeze",sub:"Brand massaggi urbani USA",v:11,label:"15–40K/mese"},
+  {who:"Competitor a Roma",sub:"Spazio Dharma, Prince Spa, Aquatherme…",v:2,label:"<1–3K/mese"},
+  {who:"Siti deboli (Google Sites/Wix/SumUp)",sub:"La maggioranza dei piccoli centri",v:0.6,label:"non rilevabile"}
+];
+document.getElementById('tiers').innerHTML=tiers.map(t=>{
+  const w=Math.max(t.v,3);
+  const col=t.v>=40?'var(--green)':t.v>=10?'var(--terra)':'#A8A093';
+  return `<div class="tier reveal"><div class="who">${t.who}<small>${t.sub}</small></div>
+   <div class="tbar"><div class="tf" data-w="${w}" style="background:${col}">${t.label}</div></div></div>`;
+}).join('');
+
+// tabs
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  const t=b.dataset.tab;
+  document.getElementById('grid-best').style.display = t==='best'?'grid':'none';
+  document.getElementById('grid-weak').style.display = t==='weak'?'grid':'none';
+  // re-trigger fills for the shown grid
+  requestAnimationFrame(fillVisible);
+}));
+
+// lightbox
+const lb=document.getElementById('lightbox'),lbi=document.getElementById('lb-img'),lbc=document.getElementById('lb-cap');
+document.addEventListener('click',e=>{
+  const s=e.target.closest('.shot');
+  if(s){lbi.src=s.dataset.img;lbc.textContent=s.dataset.cap;lb.classList.add('on');}
+  if(e.target===lb||e.target===lbi){lb.classList.remove('on');}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on');});
+
+// animated fills + reveal on scroll
+function fillVisible(){
+  document.querySelectorAll('.fill,.tf').forEach(f=>{
+    const r=f.getBoundingClientRect();
+    if(r.top<window.innerHeight-40 && r.bottom>0 && f.offsetParent!==null){
+      f.style.width=f.dataset.w+'%';
+    }
+  });
+}
+const prefersReduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!('IntersectionObserver' in window) || prefersReduced){
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+}else{
+  const fillIn=el=>el.querySelectorAll('.fill,.tf').forEach(f=>{f.style.width=f.dataset.w+'%';});
+  const io=new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');fillIn(en.target);o.unobserve(en.target);}}),{threshold:0,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // safety net: never leave a section invisible if the observer is bypassed (e.g. anchor jumps)
+  const sweep=()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>{if(el.getBoundingClientRect().top < window.innerHeight*0.96){el.classList.add('in');fillIn(el);}});
+  window.addEventListener('scroll',sweep,{passive:true});
+  setTimeout(sweep,1200);
+}
+window.addEventListener('scroll',fillVisible,{passive:true});
+window.addEventListener('load',()=>{fillVisible();setTimeout(fillVisible,300);});
+fillVisible();
+</script>
+</body>
+</html>
